@@ -1,0 +1,76 @@
+{
+  "document_type": "FINAL_TEST_PROTOCOL_FROZEN_PRE_EVALUATION",
+  "decision": "A0 primary; A3 graph comparator; results cannot change designation",
+  "design": {
+    "train_time_steps": [
+      1,
+      34
+    ],
+    "test_time_steps": [
+      35,
+      49
+    ],
+    "seed": 42,
+    "threshold": 0.5,
+    "models": [
+      "A0_original_165",
+      "A3_original_directed_1hop"
+    ],
+    "feature_blocks": {
+      "A0_original_165": [
+        "original"
+      ],
+      "A3_original_directed_1hop": [
+        "original",
+        "degree4",
+        "in1",
+        "out1"
+      ]
+    },
+    "feature_definitions": {
+      "original": "f_001 through f_165 in released Elliptic table",
+      "degree4": "log1p of nb_in_degree, nb_out_degree, nb_in_2hop_walk_count, nb_out_2hop_walk_count",
+      "in1": "93 predecessor mean features nb_in1_f_001 through nb_in1_f_093",
+      "out1": "93 successor mean features nb_out1_f_001 through nb_out1_f_093"
+    },
+    "top_k_fractions": [
+      0.01,
+      0.05
+    ],
+    "time_block_bootstrap_repetitions": 500,
+    "time_block_bootstrap_seed": 2026,
+    "test_data_policy": "one_shot_locked; unknown never treated as negative",
+    "model_parameter_source": "Phase1.9B exact XGB_PARAMS, with train-only scale_pos_weight",
+    "xgboost_params": {
+      "n_estimators": 350,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0,
+      "min_child_weight": 3,
+      "objective": "binary:logistic",
+      "eval_metric": "aucpr",
+      "tree_method": "hist",
+      "n_jobs": 4,
+      "random_state": 42,
+      "importance_type": "gain"
+    },
+    "primary_metric": "average_precision on held-out known-label nodes",
+    "secondary_metrics": [
+      "ROC-AUC",
+      "illicit precision at frozen 0.5",
+      "illicit recall at frozen 0.5",
+      "macro-F1 at frozen 0.5",
+      "all-node observed Illicit/Licit/Unknown Top 1%, Top 5%",
+      "known-only Top-K diagnostic",
+      "timestep AP",
+      "paired timestep-block bootstrap CI"
+    ],
+    "never_select_model_using_final_labels": true,
+    "snapshot_evaluation_not_online": true,
+    "upstream_feature_standardization_caveat": true
+  },
+  "design_sha256": "28eeff35800a7707370b54963aa273559ac38dd5f64abdaf5edd667802b16e9f",
+  "note": "Do not change the frozen protocol after seeing test data. Final gate prevents rerun."
+}

@@ -1,0 +1,23 @@
+# Elliptic Bitcoin Transaction Data Mining — Python dependencies
+# Recommended Python: 3.11 or 3.12, 64-bit.
+# Compatible version ranges, NOT an exact replay of the user's local .venv.
+# For precise provenance, run on the original machine:
+#   python -m pip freeze > environment_frozen_local.txt
+
+# Arrays, tabular data and numerical routines (all phases)
+numpy>=1.26,<3.0
+pandas>=2.2,<4.0
+scipy>=1.11,<2.0
+
+# Classification, clustering, PCA, feature transforms and anomaly detection
+scikit-learn>=1.4,<2.0
+xgboost>=2.0,<4.0
+
+# EDA, performance plots and graph audit
+matplotlib>=3.7,<4.0
+networkx>=3.1,<4.0
+
+# Directed GraphSAGE experiments in Phase 1.11 / 1.12C.
+# torch_geometric is not required. CPU-only torch is sufficient.
+# For CUDA-specific wheels, see https://pytorch.org/get-started/locally/
+torch>=2.2,<3.0
